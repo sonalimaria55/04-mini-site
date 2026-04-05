@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>show-hide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .password-container {
+            border: 1px solid black;
+            width: 25%;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-container input {
+            width: 89%;
+            border: none;
+            outline: none;
+            font-size: 1.3rem;
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="password-container">
+        <input type="password" id="password" placeholder="Enter password">
+        <i class="fa-solid fa-eye" id="btn" onclick="showHide()"></i>
+    </div>
+    <!--<input type="submit" value="show" id="btn" onclick="showHide()"/-->
+    <script>
+        function showHide() {
+            let passwordField = document.getElementById("password")
+            let btn = document.getElementById("btn")
+            if (passwordField.type === "password") {
+                passwordField.setAttribute("type", "text")
+                //btn.setAttribute("value","Hide")
+                btn.setAttribute("class", "fa-solid fa-eye-slash")
+            }
+            else if (passwordField.type === "text") {
+                passwordField.setAttribute("type", "password")
+                //btn.setAttribute("value","Show")
+                btn.setAttribute("class", "fa-solid fa-eye")
+            }
+        }
+    </script>
+
+</body>
+
+</html>
